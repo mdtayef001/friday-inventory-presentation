@@ -1,19 +1,22 @@
 #!/usr/bin/env bash
 # Friday Inventory: install and run on Linux or macOS.
-#   ./start.sh      then open http://localhost:3000 (opens by itself)
+#   ./start.sh            install, then run and open http://localhost:3000
+#   ./start.sh --no-run   install only
+# PYTHON=/path/to/python3.12 picks the Python used for backend/.venv (install.sh sets it).
 # Safe to run again: it only installs what is missing and keeps your .env files and data.
 set -euo pipefail
 cd "$(dirname "$0")"
 
 need() { command -v "$1" >/dev/null 2>&1 || { echo "Missing $1. $2"; exit 1; }; }
-need python3 "Install Python 3.12+ from https://www.python.org/downloads/"
+PYTHON="${PYTHON:-python3}"
+[ -d backend/.venv ] || need "$PYTHON" "Install Python 3.12+ from https://www.python.org/downloads/"
 need node "Install Node.js 20+ from https://nodejs.org/"
 need npm "It comes with Node.js: https://nodejs.org/"
-python3 -c 'import sys; sys.exit(sys.version_info < (3, 12))' || { echo "Python 3.12 or newer is needed."; exit 1; }
+[ -d backend/.venv ] || "$PYTHON" -c 'import sys; sys.exit(sys.version_info < (3, 12))' || { echo "Python 3.12 or newer is needed."; exit 1; }
 node -e 'process.exit(process.versions.node.split(".")[0] < 20 ? 1 : 0)' || { echo "Node.js 20 or newer is needed."; exit 1; }
 
 echo "==> Backend: Python packages"
-[ -d backend/.venv ] || python3 -m venv backend/.venv
+[ -d backend/.venv ] || "$PYTHON" -m venv backend/.venv
 PY=backend/.venv/bin/python
 "$PY" -m pip install -q --upgrade pip
 "$PY" -m pip install -q -r backend/requirements.txt
@@ -36,6 +39,8 @@ echo "==> Backend: database and demo data"
 
 echo "==> Frontend: npm packages"
 (cd frontend && npm install --no-audit --no-fund)
+
+[ "${1:-}" = --no-run ] && { echo "==> Installed. Start it with ./start.sh"; exit 0; }
 
 echo "==> Starting the API on http://localhost:8000"
 (cd backend && exec .venv/bin/python manage.py runserver 8000) &

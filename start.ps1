@@ -1,6 +1,8 @@
 # Friday Inventory: install and run on Windows.
 #   Double-click start.bat, or in PowerShell: .\start.ps1
+#   .\start.ps1 -NoRun   install only
 # Safe to run again: it only installs what is missing and keeps your .env files and data.
+param([switch]$NoRun)
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
 
@@ -52,6 +54,8 @@ Write-Host "==> Frontend: npm packages"
 Push-Location frontend
 Run npm.cmd install --no-audit --no-fund
 Pop-Location
+
+if ($NoRun) { Write-Host "==> Installed. Start it with start.bat"; exit 0 }
 
 Write-Host "==> Starting the API on http://localhost:8000"
 $Api = Start-Process -FilePath $Py -ArgumentList "manage.py", "runserver", "8000" -WorkingDirectory backend -PassThru -NoNewWindow

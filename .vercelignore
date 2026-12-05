@@ -1,0 +1,11 @@
+# Kept out of uploads when deploy.sh / deploy.ps1 deploys from the project folder.
+**/node_modules
+**/.venv
+**/.next
+**/.vercel
+**/.env
+**/.env.*
+!**/.env.example
+**/db.sqlite3
+**/__pycache__
+.claude

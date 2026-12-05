@@ -25,7 +25,33 @@ requests go through `/api/backend/*`, which attaches the login token.
 - A **PostgreSQL** database for anything beyond local development. Locally you can skip it and use
   SQLite, which needs no setup.
 
-## Quick start: one script
+## Quick start: one command
+
+Paste one line in a terminal. It installs Git, Node.js and Python if they are missing, downloads the
+project into a `friday-inventory` folder, installs everything, and runs it.
+
+**macOS and Linux**
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/mdtayef001/friday-inventory-presentation/main/install.sh | bash
+```
+
+**Windows** (PowerShell)
+
+```powershell
+irm https://raw.githubusercontent.com/mdtayef001/friday-inventory-presentation/main/install.ps1 | iex
+```
+
+If the [GitHub CLI](https://cli.github.com) (`gh auth login`) and the
+[Vercel CLI](https://vercel.com/docs/cli) (`npm i -g vercel`, `vercel login`) are both logged in, it
+also offers to put the app online, with nothing to fill in: a new private GitHub repo with the code,
+a free Neon Postgres database with the tables and demo logins, and two Vercel projects (backend and
+frontend) connected to the repo with every environment variable set. It prints the website's address
+at the end. To do only that step later, run `./deploy.sh` (or `deploy.ps1` on Windows) in the folder.
+
+The demo logins are public in this README, so change their passwords on a site that stays online.
+
+## Already have the folder: one script
 
 Install Python 3.12+ and Node.js 20+, then run the script for your computer from the project folder.
 It installs everything, creates the `.env` files with a shared key, sets up a SQLite database with the
