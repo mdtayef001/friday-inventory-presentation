@@ -49,7 +49,7 @@ a free Neon Postgres database with the tables and demo logins, and two Vercel pr
 frontend) connected to the repo with every environment variable set. It prints the website's address
 at the end. To do only that step later, run `./deploy.sh` (or `deploy.ps1` on Windows) in the folder.
 
-The demo logins are public in this README, so change their passwords on a site that stays online.
+The demo logins are public in this README and on the login page, so anyone can try the live site.
 
 ## Already have the folder: one script
 
@@ -160,7 +160,7 @@ the same way — Supabase is only one way to get one.
 ## 4. Demo logins
 
 `python manage.py seed_demo` creates three businesses and these accounts. They are also listed on
-the login page while running in development.
+the login page, on the live site too, so visitors can click one to log in.
 
 | Role        | Email              | Password   | Sees                                                        |
 |-------------|--------------------|------------|-------------------------------------------------------------|

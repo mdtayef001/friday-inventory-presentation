@@ -10,11 +10,7 @@ import { login, type LoginState } from "@/lib/auth/actions"
 import type { DemoAccount } from "./demo-accounts"
 
 
-/**
- * `demoAccounts` is passed in by the server component, which sends an empty list in
- * production. Keeping the list out of this file keeps the logins out of the JavaScript
- * the browser downloads, instead of only hiding them.
- */
+/** `demoAccounts` is passed in by the server component, so the list isn't bundled into this file's JavaScript. */
 export function LoginForm({ demoAccounts }: { demoAccounts: DemoAccount[] }) {
   const [state, action, pending] = useActionState<LoginState, FormData>(login, {})
   const [showPassword, setShowPassword] = useState(false)
