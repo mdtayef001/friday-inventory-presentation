@@ -25,6 +25,21 @@ requests go through `/api/backend/*`, which attaches the login token.
 - A **PostgreSQL** database for anything beyond local development. Locally you can skip it and use
   SQLite, which needs no setup.
 
+## Quick start: one script
+
+Install Python 3.12+ and Node.js 20+, then run the script for your computer from the project folder.
+It installs everything, creates the `.env` files with a shared key, sets up a SQLite database with the
+demo logins, starts both apps and opens http://localhost:3000. Ctrl+C stops it. Running it again
+keeps your settings and data.
+
+| Computer        | Run                                                            |
+|-----------------|----------------------------------------------------------------|
+| Windows         | Double-click `start.bat` (or `.\start.ps1` in PowerShell)      |
+| macOS and Linux | `./start.sh` in a terminal                                     |
+
+Then log in as `owner@friday.app` / `owner123` (all demo logins are in section 4). The steps below
+do the same by hand.
+
 ## 1. Backend
 
 ```bash
